@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คุ้งตะเภาถ้ำฉลองเกมส์ 2569 – ระบบลงทะเบียนและสรุปผล</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style id="css">
+:root{--navy:#14325c;--navy2:#1f4e79;--bg:#f4f6fa;--card:#fff;--line:#e3e8ef;--mut:#6b7686;--gold:#e6b422;--goldbg:#fff6d6;--silver:#9aa3ad;--silverbg:#eef0f3;--bronze:#c47a3c;--bronzebg:#fbeadc;--ok:#2e7d32;--warn:#c62828;--in:#fffbea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun",system-ui,sans-serif;background:var(--bg);color:#1b2430;font-size:16px;line-height:1.45}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:19px;font-weight:800}
+header .sub{font-size:13px;opacity:.85;margin:2px 0 10px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 0 auto;background:transparent;border:0;color:#cfe0f5;font:inherit;font-weight:600;padding:10px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:#fff;border-bottom-color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:14px 12px 110px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:18px;margin:4px 0 10px;color:var(--navy)}
+h3{font-size:16px;margin:0;color:var(--navy)}
+.mut{color:var(--mut);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.l,th.l{text-align:left}
+.g{background:var(--goldbg)}.s{background:var(--silverbg)}.b{background:var(--bronzebg)}
+.rank{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e8edf4;font-weight:800}
+.r1 .rank{background:var(--gold);color:#fff}.r2 .rank{background:var(--silver);color:#fff}.r3 .rank{background:var(--bronze);color:#fff}
+.bar{height:10px;background:#e3e8ef;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--ok)}
+.ev{padding:0;overflow:hidden}
+.evh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tag{font-size:12px;border-radius:6px;padding:2px 8px;background:#e8edf4;color:var(--navy2);font-weight:600}
+.pod{display:flex;gap:6px;flex-wrap:wrap}
+.pod span{font-size:13px;border-radius:6px;padding:2px 8px;font-weight:600}
+.m{padding:10px 14px;border-bottom:1px dashed var(--line)}
+.m:last-child{border-bottom:0}
+.mi{font-size:12px;color:var(--mut);margin-bottom:6px}
+.mi .fin{color:#9a6a00;font-weight:700}.mi .thr{color:var(--bronze);font-weight:700}
+.row{display:grid;grid-template-columns:1fr 56px 14px 56px 1fr;align-items:center;gap:6px}
+.tm{font-weight:600;padding:6px 8px;border-radius:8px;background:#f3f5f8;min-height:36px;display:flex;align-items:center}
+.tm.r{justify-content:flex-end;text-align:right}
+.tm.win{background:#e3f4e4;color:var(--ok)}
+.tm.ph{color:#9aa3ad;font-weight:400;font-style:italic}
+input,select{font:inherit;border:1px solid #cdd5df;border-radius:8px;padding:6px 8px;background:var(--in);width:100%}
+input:focus,select:focus{outline:2px solid var(--navy2);border-color:var(--navy2)}
+.sc{text-align:center;font-weight:800;font-size:18px;padding:4px}
+.tie{margin-top:8px;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--warn)}
+.tie select{width:auto;min-width:150px}
+.tw{overflow-x:auto}.lv{font-size:12px;background:#e8edf4;color:var(--navy2);border-radius:6px;padding:1px 6px;white-space:nowrap;font-weight:600}.cs td{font-size:14px;font-weight:600}.cs td.l{font-weight:400}.cs td .mut{font-weight:400;font-size:12px}
+.ctl{margin-top:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl span{background:#f3f5f8;border-radius:6px;padding:2px 8px}.ctl span.lead{background:var(--goldbg);font-weight:700}.ctl .mut{width:100%}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dsel{width:auto;font-size:12px;padding:2px 6px;background:#f3f5f8;border-color:#dde3ea;color:var(--mut)}
+.chip .n{font-size:11px;opacity:.7}
+.daychips .chip{font-weight:700}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.dayp{border:1px solid var(--line);background:#f8fafc;border-radius:10px;padding:8px 10px;text-align:left;font:inherit;cursor:pointer;display:grid;gap:4px}
+.dayp span{font-size:13px;color:var(--mut)}
+.st{margin:6px 14px 12px}
+.manual{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px}
+.manual label{font-size:13px;font-weight:600}
+.reg{width:100%}
+.reg td{padding:4px}
+.reg input{padding:6px}
+details.ev summary{list-style:none;cursor:pointer}
+details.ev summary::-webkit-details-marker{display:none}
+.cnt{font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;background:#e3f4e4;color:var(--ok)}
+.cnt.zero{background:#f3f5f8;color:var(--mut)}
+.cnt.over{background:#fde2e2;color:var(--warn)}
+.save{position:fixed;left:0;right:0;bottom:0;background:#1b2430;color:#fff;padding:10px 16px;display:flex;justify-content:center;gap:12px;align-items:center;font-size:14px;transform:translateY(100%);transition:.2s;z-index:9}
+.save.show{transform:none}
+.btn{background:var(--navy2);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.gold{background:var(--gold);color:#1b2430}
+.btn.ghost{background:#fff;color:var(--navy2);border:1px solid var(--navy2)}
+.banner{background:#fff4e5;border:1px solid #ffd59a;color:#7a4b00;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+.ann h3{margin:14px 0 6px;padding:6px 10px;background:#e8f0fa;border-radius:8px}
+.ann .it{padding:8px 4px;border-bottom:1px solid var(--line)}
+.ann .it b{display:block}
+.ann .p{display:grid;grid-template-columns:110px 1fr;font-size:15px;gap:2px 8px;margin-top:4px}
+.ann .p .k{color:var(--mut)}
+.big{font-size:32px;font-weight:800;color:var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpis .card{margin:0;text-align:center}
+.trophy{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700}
+textarea{width:100%;min-height:200px;font:inherit;font-size:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr 46px 10px 46px 1fr}.manual{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}.big{font-size:24px}.ann .p{grid-template-columns:96px 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>คุ้งตะเภาถ้ำฉลองเกมส์ 2569</h1>
+  <div class="sub">กีฬา-กรีฑานักเรียน 29-30 ธ.ค. 2569 · สนามกีฬาโรงเรียนบ้านบ่อพระ</div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<div class="save" id="save"><span id="saveMsg"></span><button class="btn gold" id="saveBtn">บันทึกเลย</button></div>
+<script type="application/json" id="state">{"reg":{},"scores":{"FB01":{"1":{"a":"","b":""},"2":{"a":"","b":""}}},"manual":{},"countSP":false,"updated":"2026-12-03T04:09:04.029Z","day":{}}</script>
+<script id="app">
+(function(){
+const D={"schools": [{"s": "ป่าขนุน", "f": "ป่าขนุนเจริญวิทยา"}, {"s": "คุ้งตะเภา", "f": "บ้านคุ้งตะเภา"}, {"s": "ห้วยฉลอง", "f": "บ้านห้วยฉลอง"}, {"s": "วังถ้ำ", "f": "บ้านวังถ้ำ"}, {"s": "หาดเสือเต้น", "f": "บ้านหาดเสือเต้น"}, {"s": "บ่อพระ", "f": "บ้านบ่อพระ"}], "events": [{"code": "FB01", "cat": "ฟุตบอล/ฟุตซอล", "name": "เตะบอลเข้าประตู อนุบาล ผสม 5 คน (ชายไม่เกิน 3)", "max": 10, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "FB02", "cat": "ฟุตบอล/ฟุตซอล", "name": "ฟุตบอลประถม ชาย 7 คน ป.1-6", "max": 12, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "FB03", "cat": "ฟุตบอล/ฟุตซอล", "name": "ฟุตบอลมัธยม ชาย 7 คน ม.1-3", "max": 12, "sch": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "ind": false, "day": "na"}, {"code": "FB04", "cat": "ฟุตบอล/ฟุตซอล", "name": "ฟุตบอลมัธยม หญิง 7 คน ม.1-3", "max": 12, "sch": ["ป่าขนุน", "วังถ้ำ"], "ind": false, "day": "na"}, {"code": "FS01", "cat": "ฟุตบอล/ฟุตซอล", "name": "ฟุตซอลประถม ผสม 5 คน ป.1-3", "max": 10, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "FS02", "cat": "ฟุตบอล/ฟุตซอล", "name": "ฟุตซอลมัธยม ชาย 5 คน ม.1-3", "max": 10, "sch": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "ind": false, "day": "na"}, {"code": "FS03", "cat": "ฟุตบอล/ฟุตซอล", "name": "ฟุตซอลมัธยม หญิง 5 คน ม.1-3", "max": 10, "sch": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "ind": false, "day": "na"}, {"code": "VB01", "cat": "วอลเลย์บอล", "name": "วอลเลย์บอลประถม ชาย ป.1-6", "max": 10, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "VB02", "cat": "วอลเลย์บอล", "name": "วอลเลย์บอลประถม หญิง ป.1-6", "max": 10, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "VB03", "cat": "วอลเลย์บอล", "name": "วอลเลย์บอลมัธยม ชาย ม.1-3", "max": 10, "sch": ["ป่าขนุน", "วังถ้ำ"], "ind": false, "day": "na"}, {"code": "VB04", "cat": "วอลเลย์บอล", "name": "วอลเลย์บอลมัธยม หญิง ม.1-3", "max": 10, "sch": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "ind": false, "day": "na"}, {"code": "TK01", "cat": "เซปักตะกร้อ", "name": "ตะกร้อประถม ชาย ป.1-6", "max": 5, "sch": ["ป่าขนุน", "ห้วยฉลอง", "วังถ้ำ", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "TK02", "cat": "เซปักตะกร้อ", "name": "ตะกร้อมัธยม ชาย ม.1-3", "max": 5, "sch": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "ind": false, "day": "na"}, {"code": "CB01", "cat": "แชร์บอล", "name": "แชร์บอลประถม ผสม ป.1-6 (ชาย 3 หญิง 4)", "max": 10, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "PT01", "cat": "เปตอง", "name": "เปตองประถม ชาย ป.1-6", "max": 3, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "PT02", "cat": "เปตอง", "name": "เปตองประถม หญิง ป.1-6", "max": 3, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "PT03", "cat": "เปตอง", "name": "เปตองมัธยม ชาย ม.1-3", "max": 3, "sch": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "ind": false, "day": "na"}, {"code": "PT04", "cat": "เปตอง", "name": "เปตองมัธยม หญิง ม.1-3", "max": 3, "sch": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "ind": false, "day": "na"}, {"code": "TT01", "cat": "เทเบิลเทนนิส", "name": "เทเบิลเทนนิสประถม ชายเดี่ยว ป.1-6", "max": 1, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": true, "day": "na"}, {"code": "TT02", "cat": "เทเบิลเทนนิส", "name": "เทเบิลเทนนิสประถม หญิงเดี่ยว ป.1-6", "max": 1, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": true, "day": "na"}, {"code": "TT03", "cat": "เทเบิลเทนนิส", "name": "เทเบิลเทนนิสมัธยม ชายเดี่ยว ม.1-3", "max": 1, "sch": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "ind": true, "day": "na"}, {"code": "TT04", "cat": "เทเบิลเทนนิส", "name": "เทเบิลเทนนิสมัธยม หญิงเดี่ยว ม.1-3", "max": 1, "sch": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "ind": true, "day": "na"}, {"code": "TW01", "cat": "ชักเย่อ", "name": "ชักเย่อนักเรียน ผสม ป.1-6 (ชาย 5 หญิง 5)", "max": 10, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "KG01", "cat": "กีฬาอนุบาล", "name": "วิ่งเก็บบอลใส่กล่อง อนุบาล (5 คน ชายไม่เกิน 3)", "max": 5, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "KG02", "cat": "กีฬาอนุบาล", "name": "อุ้มไข่แมงมุม อนุบาล (1 คน)", "max": 1, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": true, "day": "na"}, {"code": "KG03", "cat": "กีฬาอนุบาล", "name": "วิ่งผลัดแต่งตัว อนุบาล (3 คน)", "max": 3, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "AT01", "cat": "กรีฑา", "name": "รายการที่ 1 วิ่ง 40 ม. อนุบาล ชาย", "max": 1, "sch": ["ป่าขนุน", "วังถ้ำ", "บ่อพระ", "ห้วยฉลอง", "หาดเสือเต้น", "คุ้งตะเภา"], "ind": true, "lane": ["ป่าขนุน", "วังถ้ำ", "บ่อพระ", "ห้วยฉลอง", "หาดเสือเต้น", "คุ้งตะเภา"], "sex": "ชาย", "day": "30"}, {"code": "AT02", "cat": "กรีฑา", "name": "รายการที่ 2 วิ่ง 40 ม. อนุบาล หญิง", "max": 1, "sch": ["ป่าขนุน", "วังถ้ำ", "บ่อพระ", "ห้วยฉลอง", "หาดเสือเต้น", "คุ้งตะเภา"], "ind": true, "lane": ["ป่าขนุน", "วังถ้ำ", "บ่อพระ", "ห้วยฉลอง", "หาดเสือเต้น", "คุ้งตะเภา"], "sex": "หญิง", "day": "30"}, {"code": "AT03", "cat": "กรีฑา", "name": "รายการที่ 3 วิ่ง 40 ม. ป.1-3 ชาย", "max": 1, "sch": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "ind": true, "lane": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "sex": "ชาย", "day": "30"}, {"code": "AT04", "cat": "กรีฑา", "name": "รายการที่ 4 วิ่ง 40 ม. ป.1-3 หญิง", "max": 1, "sch": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "ind": true, "lane": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "sex": "หญิง", "day": "30"}, {"code": "AT05", "cat": "กรีฑา", "name": "รายการที่ 5 วิ่ง 60 ม. อนุบาล ชาย", "max": 1, "sch": ["ป่าขนุน", "วังถ้ำ", "บ่อพระ", "ห้วยฉลอง", "หาดเสือเต้น", "คุ้งตะเภา"], "ind": true, "lane": ["ป่าขนุน", "วังถ้ำ", "บ่อพระ", "ห้วยฉลอง", "หาดเสือเต้น", "คุ้งตะเภา"], "sex": "ชาย", "day": "30"}, {"code": "AT06", "cat": "กรีฑา", "name": "รายการที่ 6 วิ่ง 60 ม. อนุบาล หญิง", "max": 1, "sch": ["ป่าขนุน", "วังถ้ำ", "บ่อพระ", "ห้วยฉลอง", "หาดเสือเต้น", "คุ้งตะเภา"], "ind": true, "lane": ["ป่าขนุน", "วังถ้ำ", "บ่อพระ", "ห้วยฉลอง", "หาดเสือเต้น", "คุ้งตะเภา"], "sex": "หญิง", "day": "30"}, {"code": "AT07", "cat": "กรีฑา", "name": "รายการที่ 7 วิ่ง 60 ม. ป.1-3 ชาย", "max": 1, "sch": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "ind": true, "lane": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "sex": "ชาย", "day": "30"}, {"code": "AT08", "cat": "กรีฑา", "name": "รายการที่ 8 วิ่ง 60 ม. ป.1-3 หญิง", "max": 1, "sch": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "ind": true, "lane": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "sex": "หญิง", "day": "30"}, {"code": "AT09", "cat": "กรีฑา", "name": "รายการที่ 9 วิ่ง 60 ม. ป.4-6 ชาย", "max": 1, "sch": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "ind": true, "lane": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "sex": "ชาย", "day": "30"}, {"code": "AT10", "cat": "กรีฑา", "name": "รายการที่ 10 วิ่ง 60 ม. ป.4-6 หญิง", "max": 1, "sch": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "ind": true, "lane": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "sex": "หญิง", "day": "30"}, {"code": "AT11", "cat": "กรีฑา", "name": "รายการที่ 11 วิ่ง 80 ม. ป.1-3 ชาย", "max": 1, "sch": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "ind": true, "lane": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "sex": "ชาย", "day": "30"}, {"code": "AT12", "cat": "กรีฑา", "name": "รายการที่ 12 วิ่ง 80 ม. ป.1-3 หญิง", "max": 1, "sch": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "ind": true, "lane": ["บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "วังถ้ำ", "ห้วยฉลอง", "หาดเสือเต้น"], "sex": "หญิง", "day": "30"}, {"code": "AT13", "cat": "กรีฑา", "name": "รายการที่ 13 วิ่ง 80 ม. ป.4-6 ชาย", "max": 1, "sch": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "ind": true, "lane": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "sex": "ชาย", "day": "30"}, {"code": "AT14", "cat": "กรีฑา", "name": "รายการที่ 14 วิ่ง 80 ม. ป.4-6 หญิง", "max": 1, "sch": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "ind": true, "lane": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "sex": "หญิง", "day": "30"}, {"code": "AT15", "cat": "กรีฑา", "name": "รายการที่ 15 วิ่ง 80 ม. ม.1-3 ชาย", "max": 1, "sch": ["หาดเสือเต้น", "วังถ้ำ", "ป่าขนุน"], "ind": true, "lane": ["หาดเสือเต้น", "วังถ้ำ", "ป่าขนุน"], "sex": "ชาย", "day": "30"}, {"code": "AT16", "cat": "กรีฑา", "name": "รายการที่ 16 วิ่ง 80 ม. ม.1-3 หญิง", "max": 1, "sch": ["หาดเสือเต้น", "วังถ้ำ", "ป่าขนุน"], "ind": true, "lane": ["หาดเสือเต้น", "วังถ้ำ", "ป่าขนุน"], "sex": "หญิง", "day": "30"}, {"code": "AT17", "cat": "กรีฑา", "name": "รายการที่ 17 วิ่ง 100 ม. ป.4-6 ชาย", "max": 1, "sch": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "ind": true, "lane": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "sex": "ชาย", "day": "30"}, {"code": "AT18", "cat": "กรีฑา", "name": "รายการที่ 18 วิ่ง 100 ม. ป.4-6 หญิง", "max": 1, "sch": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "ind": true, "lane": ["หาดเสือเต้น", "บ่อพระ", "ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ"], "sex": "หญิง", "day": "30"}, {"code": "AT19", "cat": "กรีฑา", "name": "รายการที่ 19 วิ่ง 100 ม. ม.1-3 ชาย", "max": 1, "sch": ["หาดเสือเต้น", "วังถ้ำ", "ป่าขนุน"], "ind": true, "lane": ["หาดเสือเต้น", "วังถ้ำ", "ป่าขนุน"], "sex": "ชาย", "day": "30"}, {"code": "AT20", "cat": "กรีฑา", "name": "รายการที่ 20 วิ่ง 100 ม. ม.1-3 หญิง", "max": 1, "sch": ["หาดเสือเต้น", "วังถ้ำ", "ป่าขนุน"], "ind": true, "lane": ["หาดเสือเต้น", "วังถ้ำ", "ป่าขนุน"], "sex": "หญิง", "day": "30"}, {"code": "SP01", "cat": "ครู-ผู้ปกครอง", "name": "ชักเย่อ ครูและผู้ปกครอง (ชาย 5 หญิง 5)", "max": 10, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "SP02", "cat": "ครู-ผู้ปกครอง", "name": "วิ่งเปี้ยว ครูและผู้ปกครอง (ชาย 3 หญิง 2)", "max": 5, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "SP03", "cat": "ครู-ผู้ปกครอง", "name": "วิ่งกระสอบ ครูและผู้ปกครอง (ชาย 5 หญิง 5)", "max": 10, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}, {"code": "SP04", "cat": "ครู-ผู้ปกครอง", "name": "ตีกอล์ฟ ครูและผู้ปกครอง (ครู 1 ผู้ปกครอง 1)", "max": 2, "sch": ["ป่าขนุน", "คุ้งตะเภา", "ห้วยฉลอง", "วังถ้ำ", "หาดเสือเต้น", "บ่อพระ"], "ind": false, "day": "na"}], "matches": {"FB01": {"kind": "KO", "final": 6, "third": 5, "m": [[1, "29", "", "เอ", "ป่าขนุน", "ห้วยฉลอง"], [2, "29", "", "บี", "หาดเสือเต้น", "วังถ้ำ"], [3, "29", "", "เอ", "คุ้งตะเภา", ["W", 1]], [4, "29", "", "บี", "บ่อพระ", ["W", 2]], [5, "29", "", "ชิงที่ 3", ["L", 3], ["L", 4]], [6, "29", "", "ชิงชนะเลิศ", ["W", 3], ["W", 4]]]}, "FB02": {"kind": "KO", "final": 5, "third": 4, "m": [[1, "29", "", "เอ", "ห้วยฉลอง", "วังถ้ำ"], [2, "29", "", "บี", "บ่อพระ", "คุ้งตะเภา"], [3, "30", "", "เอ", "ป่าขนุน", ["W", 1]], [4, "30", "", "ชิงที่ 3", ["L", 2], ["L", 3]], [5, "30", "", "ชิงชนะเลิศ", ["W", 2], ["W", 3]]]}, "FB03": {"kind": "RR", "teams": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "m": [[1, "29", "", "พบกันหมด", "หาดเสือเต้น", "วังถ้ำ"], [2, "29", "", "พบกันหมด", "ป่าขนุน", "หาดเสือเต้น"], [3, "30", "", "พบกันหมด", "ป่าขนุน", "วังถ้ำ"]]}, "FB04": {"kind": "ONE", "final": 1, "m": [[1, "29", "", "นัดเดียว", "วังถ้ำ", "ป่าขนุน"]]}, "FS01": {"kind": "KO", "final": 6, "third": 5, "m": [[1, "29", "", "เอ", "วังถ้ำ", "คุ้งตะเภา"], [2, "29", "", "บี", "หาดเสือเต้น", "บ่อพระ"], [3, "29", "", "เอ", "ห้วยฉลอง", ["W", 1]], [4, "29", "", "บี", "ป่าขนุน", ["W", 2]], [5, "29", "", "ชิงที่ 3", ["L", 3], ["L", 4]], [6, "29", "", "ชิงชนะเลิศ", ["W", 3], ["W", 4]]]}, "FS02": {"kind": "RR", "teams": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "m": [[1, "29", "", "พบกันหมด", "วังถ้ำ", "หาดเสือเต้น"], [2, "29", "", "พบกันหมด", "ป่าขนุน", ["L", 1]], [3, "29", "", "พบกันหมด", "ป่าขนุน", ["W", 1]]]}, "FS03": {"kind": "RR", "teams": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "m": [[1, "29", "", "พบกันหมด", "วังถ้ำ", "หาดเสือเต้น"], [2, "29", "", "พบกันหมด", "ป่าขนุน", ["L", 1]], [3, "29", "", "พบกันหมด", "ป่าขนุน", ["W", 1]]]}, "VB01": {"kind": "KO", "final": 5, "third": 4, "m": [[1, "29", "", "เอ", "ห้วยฉลอง", "บ่อพระ"], [2, "29", "", "บี", "ป่าขนุน", "วังถ้ำ"], [3, "30", "", "เอ", "คุ้งตะเภา", ["W", 1]], [4, "30", "", "ชิงที่ 3", ["L", 2], ["L", 3]], [5, "30", "", "ชิงชนะเลิศ", ["W", 2], ["W", 3]]]}, "VB02": {"kind": "KO", "final": 5, "third": 4, "m": [[1, "29", "", "เอ", "ป่าขนุน", "วังถ้ำ"], [2, "29", "", "บี", "คุ้งตะเภา", "บ่อพระ"], [3, "30", "", "เอ", "ห้วยฉลอง", ["W", 1]], [4, "30", "", "ชิงที่ 3", ["L", 2], ["L", 3]], [5, "30", "", "ชิงชนะเลิศ", ["W", 2], ["W", 3]]]}, "VB03": {"kind": "ONE", "final": 1, "m": [[1, "30", "", "นัดเดียว", "ป่าขนุน", "วังถ้ำ"]]}, "VB04": {"kind": "RR", "teams": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "m": [[1, "29", "", "พบกันหมด", "ป่าขนุน", "หาดเสือเต้น"], [2, "30", "", "พบกันหมด", "วังถ้ำ", ["W", 1]], [3, "30", "", "พบกันหมด", "วังถ้ำ", ["L", 1]]]}, "TK01": {"kind": "KO", "final": 4, "third": 3, "m": [[1, "29", "", "เอ", "วังถ้ำ", "บ่อพระ"], [2, "29", "", "บี", "ป่าขนุน", "ห้วยฉลอง"], [3, "29", "", "ชิงที่ 3", ["L", 1], ["L", 2]], [4, "29", "", "ชิงชนะเลิศ", ["W", 1], ["W", 2]]]}, "TK02": {"kind": "RR", "teams": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "m": [[1, "29", "", "พบกันหมด", "ป่าขนุน", "วังถ้ำ"], [2, "30", "", "พบกันหมด", "หาดเสือเต้น", ["L", 1]], [3, "30", "", "พบกันหมด", "หาดเสือเต้น", ["W", 1]]]}, "CB01": {"kind": "KO", "final": 6, "third": 5, "m": [[1, "29", "", "เอ", "หาดเสือเต้น", "ห้วยฉลอง"], [2, "29", "", "บี", "บ่อพระ", "ป่าขนุน"], [3, "29", "", "เอ", "คุ้งตะเภา", ["W", 1]], [4, "29", "", "บี", "วังถ้ำ", ["W", 2]], [5, "30", "", "ชิงที่ 3", ["L", 3], ["L", 4]], [6, "30", "", "ชิงชนะเลิศ", ["W", 3], ["W", 4]]]}, "PT01": {"kind": "KO", "final": 6, "third": 5, "m": [[1, "pre", "", "เอ", "หาดเสือเต้น", "ป่าขนุน"], [2, "pre", "", "บี", "บ่อพระ", "วังถ้ำ"], [3, "pre", "", "เอ", "ห้วยฉลอง", ["W", 1]], [4, "pre", "", "บี", "คุ้งตะเภา", ["W", 2]], [5, "pre", "", "ชิงที่ 3", ["L", 3], ["L", 4]], [6, "pre", "", "ชิงชนะเลิศ", ["W", 3], ["W", 4]]]}, "PT02": {"kind": "KO", "final": 6, "third": 5, "m": [[1, "pre", "", "เอ", "ห้วยฉลอง", "คุ้งตะเภา"], [2, "pre", "", "บี", "บ่อพระ", "หาดเสือเต้น"], [3, "pre", "", "เอ", "วังถ้ำ", ["W", 1]], [4, "pre", "", "บี", "ป่าขนุน", ["W", 2]], [5, "pre", "", "ชิงที่ 3", ["L", 3], ["L", 4]], [6, "pre", "", "ชิงชนะเลิศ", ["W", 3], ["W", 4]]]}, "PT03": {"kind": "RR", "teams": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "m": [[1, "pre", "", "พบกันหมด", "หาดเสือเต้น", "วังถ้ำ"], [2, "pre", "", "พบกันหมด", "ป่าขนุน", "วังถ้ำ"], [3, "pre", "", "พบกันหมด", "ป่าขนุน", "หาดเสือเต้น"]]}, "PT04": {"kind": "RR", "teams": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "m": [[1, "pre", "", "พบกันหมด", "หาดเสือเต้น", "วังถ้ำ"], [2, "pre", "", "พบกันหมด", "ป่าขนุน", "หาดเสือเต้น"], [3, "pre", "", "พบกันหมด", "ป่าขนุน", "วังถ้ำ"]]}, "TT01": {"kind": "KO", "final": 6, "third": 5, "m": [[1, "pre", "", "เอ", "หาดเสือเต้น", "คุ้งตะเภา"], [2, "pre", "", "บี", "ห้วยฉลอง", "บ่อพระ"], [3, "pre", "", "เอ", "วังถ้ำ", ["W", 1]], [4, "pre", "", "บี", "ป่าขนุน", ["W", 2]], [5, "pre", "", "ชิงที่ 3", ["L", 3], ["L", 4]], [6, "pre", "", "ชิงชนะเลิศ", ["W", 3], ["W", 4]]]}, "TT02": {"kind": "KO", "final": 6, "third": 5, "m": [[1, "pre", "", "เอ", "คุ้งตะเภา", "ห้วยฉลอง"], [2, "pre", "", "บี", "ป่าขนุน", "วังถ้ำ"], [3, "pre", "", "เอ", "บ่อพระ", ["W", 1]], [4, "pre", "", "บี", "หาดเสือเต้น", ["W", 2]], [5, "pre", "", "ชิงที่ 3", ["L", 3], ["L", 4]], [6, "pre", "", "ชิงชนะเลิศ", ["W", 3], ["W", 4]]]}, "TT03": {"kind": "RR", "teams": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "m": [[1, "pre", "", "พบกันหมด", "วังถ้ำ", "ป่าขนุน"], [2, "pre", "", "พบกันหมด", "หาดเสือเต้น", "ป่าขนุน"], [3, "pre", "", "พบกันหมด", "หาดเสือเต้น", "วังถ้ำ"]]}, "TT04": {"kind": "RR", "teams": ["ป่าขนุน", "วังถ้ำ", "หาดเสือเต้น"], "m": [[1, "pre", "", "พบกันหมด", "หาดเสือเต้น", "วังถ้ำ"], [2, "pre", "", "พบกันหมด", "ป่าขนุน", "วังถ้ำ"], [3, "pre", "", "พบกันหมด", "ป่าขนุน", "หาดเสือเต้น"]]}, "TW01": {"kind": "KO", "final": 6, "third": 5, "m": [[1, "30", "", "เอ", "คุ้งตะเภา", "ป่าขนุน"], [2, "30", "", "บี", "ห้วยฉลอง", "บ่อพระ"], [3, "30", "", "เอ", "วังถ้ำ", ["W", 1]], [4, "30", "", "บี", "หาดเสือเต้น", ["W", 2]], [5, "30", "", "ชิงที่ 3", ["L", 3], ["L", 4]], [6, "30", "", "ชิงชนะเลิศ", ["W", 3], ["W", 4]]]}, "SP01": {"kind": "KO", "final": 6, "third": 5, "m": [[1, "30", "", "เอ", "คุ้งตะเภา", "หาดเสือเต้น"], [2, "30", "", "บี", "บ่อพระ", "วังถ้ำ"], [3, "30", "", "เอ", "ป่าขนุน", ["W", 1]], [4, "30", "", "บี", "ห้วยฉลอง", ["W", 2]], [5, "30", "", "ชิงที่ 3", ["L", 3], ["L", 4]], [6, "30", "", "ชิงชนะเลิศ", ["W", 3], ["W", 4]]]}}};
+let S={};
+try{S=JSON.parse(document.getElementById('state').textContent)||{};}catch(e){S={};}
+S.reg=S.reg||{};S.day=S.day||{};S.scores=S.scores||{};S.manual=S.manual||{};if(S.countSP===undefined)S.countSP=false;
+const SCH=D.schools.map(x=>x.s), FULL={};D.schools.forEach(x=>FULL[x.s]='โรงเรียน'+x.f);
+const EV=D.events, EVM={};EV.forEach(e=>EVM[e.code]=e);
+const CATS=[...new Set(EV.map(e=>e.cat))];
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>(v===''||v==null||isNaN(+v))?null:+v;
+let UI={tab:'sum',cat:'all',day:'all',school:SCH[0]};
+const DAYS=[['pre','นอกรอบ'],['29','วันที่ 29 ธ.ค.'],['30','วันที่ 30 ธ.ค.'],['na','ยังไม่กำหนดวัน']],DAYN={};DAYS.forEach(d=>DAYN[d[0]]=d[1]);
+function dayOf(code,no){const k=no==null?code:code+'#'+no;if(S.day[k])return S.day[k];return no==null?EVM[code].day:D.matches[code].m.find(x=>x[0]===no)[1];}
+function daySel(code,no){const k=no==null?code:code+'#'+no,v=dayOf(code,no);return`<select class="dsel" data-day="${esc(k)}" ${readOnly?'disabled':''} aria-label="วันแข่ง">${DAYS.map(d=>`<option value="${d[0]}" ${v===d[0]?'selected':''}>${d[1]}</option>`).join('')}</select>`;}
+try{const u=JSON.parse(sessionStorage.getItem('ktc-ui')||'null');if(u)UI=Object.assign(UI,u);}catch(e){}
+const h=location.hash.replace('#','');if(['sum','res','reg','ann'].includes(h))UI.tab=h;
+
+/* ---------- logic ---------- */
+function res(code,no){
+  const md=D.matches[code];const m=md.m.find(x=>x[0]===no);
+  const a=team(code,m[4]),b=team(code,m[5]);
+  const s=(S.scores[code]||{})[no]||{};const sa=num(s.a),sb=num(s.b);
+  const played=sa!=null&&sb!=null;
+  if(!a||!b)return{a,b,sa,sb,played:false,w:null,l:null};
+  let w=null;if(s.w===a||s.w===b)w=s.w;else if(played&&sa!==sb)w=sa>sb?a:b;
+  return{a,b,sa,sb,played,w,l:w?(w===a?b:a):null,draw:played&&sa===sb&&!w,tw:s.w||''};
+}
+function team(code,ref){if(typeof ref==='string')return ref;const r=res(code,ref[1]);return ref[0]==='W'?r.w:r.l;}
+function label(code,ref){if(typeof ref==='string')return null;return(ref[0]==='W'?'ผู้ชนะ':'ผู้แพ้')+'คู่ที่ '+ref[1];}
+function rrTable(code){
+  const md=D.matches[code];const T={};md.teams.forEach(t=>T[t]={t,p:0,w:0,d:0,l:0,f:0,a:0});
+  let done=0;
+  md.m.forEach(m=>{const r=res(code,m[0]);if(!r.played)return;done++;
+    const A=T[r.a],B=T[r.b];if(!A||!B)return;A.p++;B.p++;A.f+=r.sa;A.a+=r.sb;B.f+=r.sb;B.a+=r.sa;
+    if(r.w){T[r.w].w++;T[r.l].l++;}else{A.d++;B.d++;}});
+  const rows=Object.values(T).map(x=>Object.assign(x,{df:x.f-x.a,pts:x.w*3+x.d}));
+  rows.sort((x,y)=>y.pts-x.pts||y.df-x.df||y.f-x.f);
+  return{rows,complete:done===md.m.length};
+}
+function podium(code){
+  const md=D.matches[code];
+  if(!md){const m=S.manual[code]||[];return[m[0]||null,m[1]||null,m[2]||null];}
+  if(md.kind==='RR'){const t=rrTable(code);return t.complete?[t.rows[0]?.t||null,t.rows[1]?.t||null,t.rows[2]?.t||null]:[null,null,null];}
+  const f=res(code,md.final);const th=md.third?res(code,md.third):null;
+  return[f.w,f.l,th?th.w:null];
+}
+const counts=e=>e.cat!=='ครู-ผู้ปกครอง'||S.countSP;
+function athlete(s,code){const e=EVM[code];if(!e||!e.ind||!s)return'';const r=((S.reg[s]||{})[code]||[])[0];return r&&r.n?r.n:'';}
+function tally(){
+  const T={};SCH.forEach(s=>T[s]={s,g:0,v:0,b:0});
+  EV.forEach(e=>{if(!counts(e))return;const p=podium(e.code);if(p[0]&&T[p[0]])T[p[0]].g++;if(p[1]&&T[p[1]])T[p[1]].v++;if(p[2]&&T[p[2]])T[p[2]].b++;});
+  const rows=Object.values(T);rows.forEach(r=>r.t=r.g+r.v+r.b);
+  rows.sort((x,y)=>y.g-x.g||y.v-x.v||y.b-x.b);
+  rows.forEach((r,i)=>{const p=rows[i-1];r.rk=(p&&p.g===r.g&&p.v===r.v&&p.b===r.b)?p.rk:i+1;});
+  return rows;
+}
+function athTrophy(){
+  const T={};SCH.forEach(s=>T[s]={s,a:0,b:0,c:0});
+  EV.filter(e=>e.cat==='กรีฑา').forEach(e=>{const p=podium(e.code);if(p[0])T[p[0]].a++;if(p[1])T[p[1]].b++;if(p[2])T[p[2]].c++;});
+  const rows=Object.values(T);rows.forEach(r=>r.pt=r.a*5+r.b*3+r.c*2);rows.sort((x,y)=>y.pt-x.pt||y.a-x.a);
+  rows.forEach((r,i)=>{const p=rows[i-1];r.rk=(p&&p.pt===r.pt)?p.rk:i+1;});return rows;
+}
+const doneCount=()=>EV.filter(e=>podium(e.code)[0]).length;
+
+/* ---------- views ---------- */
+const TABS=[['sum','สรุปเหรียญ'],['res','บันทึกผล'],['reg','ลงทะเบียน'],['ann','ประกาศผล']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(([k,t])=>`<button data-tab="${k}" class="${UI.tab===k?'on':''}">${t}</button>`).join('');}
+function banner(){
+  if(mode==='local')return`<div class="banner">ตอนนี้บันทึกไว้ในเครื่องนี้เท่านั้น เปิดผ่านลิงก์ของหน้านี้ใน Claude เพื่อให้ทุกเครื่องเห็นข้อมูลเดียวกัน</div>`;
+  if(readOnly)return`<div class="banner">คุณดูได้อย่างเดียว ข้อมูลอัปเดตตามที่ฝ่ายทะเบียนบันทึก</div>`;
+  return'';
+}
+function lvl(e){const n=e.name;
+  if(e.cat==='ครู-ผู้ปกครอง')return'ครู-ผู้ปกครอง';
+  if(/อนุบาล/.test(n))return'อนุบาล';
+  if(/ม\.1-3|มัธยม/.test(n))return'มัธยม ม.1-3';
+  if(/ป\.1-3/.test(n))return'ประถม ป.1-3';
+  if(/ป\.4-6/.test(n))return'ประถม ป.4-6';
+  return'ประถม ป.1-6';}
+function sexOf(e){const n=e.name;return /ผสม/.test(n)?'ผสม':/หญิง/.test(n)?'หญิง':/ชาย/.test(n)?'ชาย':'';}
+const LG=[['all','ทุกรุ่น'],['อนุบาล','อนุบาล'],['ประถม','ประถม'],['มัธยม','มัธยม'],['ครู-ผู้ปกครอง','ครู-ผู้ปกครอง']];
+function catSummary(){
+  const L=UI.lv||'all';
+  let html=`<div class="card"><h2>สรุปผลแยกตามประเภทกีฬาและรุ่น</h2><p class="mut">โรงเรียนที่ได้ที่ 1 ที่ 2 ที่ 3 ในแต่ละรายการ · “–” = ยังไม่มีผล</p>
+  <div class="chips" style="margin:8px 0 0">${LG.map(([k,t])=>`<button class="chip ${L===k?'on':''}" data-lv="${esc(k)}">${t}</button>`).join('')}</div></div>`;
+  CATS.forEach(c=>{
+    const evs=EV.filter(e=>e.cat===c&&(L==='all'||lvl(e).startsWith(L)));if(!evs.length)return;const T={};
+    let rows='';
+    evs.forEach(e=>{const p=podium(e.code);
+      p.forEach((x,i)=>{if(x){T[x]=T[x]||[0,0,0];T[x][i]++;}});
+      const cell=(x,i)=>x?`${esc(x)}${athlete(x,e.code)?`<div class="mut">${esc(athlete(x,e.code))}</div>`:''}`:'<span class="mut">–</span>';
+      rows+=`<tr><td class="l">${esc(e.name.replace(/^รายการที่ \d+ /,''))}</td><td><span class="lv">${esc(lvl(e))}</span>${sexOf(e)?`<div class="mut">${sexOf(e)}</div>`:''}</td><td class="g">${cell(p[0],0)}</td><td class="s">${cell(p[1],1)}</td><td class="b">${cell(p[2],2)}</td></tr>`;});
+    const tl=Object.entries(T).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]||b[1][2]-a[1][2]);
+    const done=evs.filter(e=>podium(e.code)[0]).length;
+    html+=`<div class="card cs"><div class="evh" style="padding:0 0 8px;border:0"><h3>ประเภท${esc(c)}</h3><span class="tag">มีผล ${done}/${evs.length}</span></div>
+    <div class="tw"><table><tr><th class="l">รายการ</th><th>รุ่น</th><th class="g">🥇 ที่ 1</th><th class="s">🥈 ที่ 2</th><th class="b">🥉 ที่ 3</th></tr>${rows}</table></div>
+    ${tl.length?`<div class="ctl"><b>สรุปประเภท${esc(c)}:</b> ${tl.map(([sc,v],i)=>`<span class="${i===0?'lead':''}">${esc(sc)} ${v[0]}-${v[1]}-${v[2]}</span>`).join('')}<div class="mut">ตัวเลข = ทอง-เงิน-ทองแดง</div></div>`:''}</div>`;
+  });
+  return html;
+}
+function vSum(){
+  const t=tally(),d=doneCount(),n=EV.length,a=athTrophy();
+  const pct=Math.round(d/n*100);
+  let html=banner()+`<div class="kpis"><div class="card"><div class="big">${d}/${n}</div><div class="mut">รายการที่มีผลแล้ว</div></div>
+  <div class="card"><div class="big">${t.reduce((x,r)=>x+r.g,0)}</div><div class="mut">เหรียญทองที่มอบแล้ว</div></div>
+  <div class="card"><div class="big">${regTotal()}</div><div class="mut">นักกีฬาลงทะเบียน</div></div></div>
+  <div class="card" style="margin-top:12px"><div class="bar"><i style="width:${pct}%"></i></div><div class="mut" style="margin-top:6px">ความคืบหน้าการแข่งขัน ${pct}%</div>
+  <div class="days">${DAYS.map(d=>{const [p,t]=dayProg(d[0]);return t?`<button class="dayp" data-goday="${d[0]}"><b>${d[1]}</b><span>${p}/${t} คู่/รายการ</span><div class="bar"><i style="width:${Math.round(p/t*100)}%"></i></div></button>`:'';}).join('')}</div></div>
+  <div class="card"><h2>ตารางเหรียญรางวัลรวม</h2><table><tr><th>อันดับ</th><th class="l">โรงเรียน</th><th class="g">ทอง</th><th class="s">เงิน</th><th class="b">ทองแดง</th><th>รวม</th></tr>`;
+  t.forEach(r=>{html+=`<tr class="${r.g+r.v+r.b?'r'+r.rk:''}"><td><span class="rank">${r.rk}</span></td><td class="l">${esc(FULL[r.s])}</td><td class="g"><b>${r.g}</b></td><td class="s">${r.v}</td><td class="b">${r.b}</td><td>${r.t}</td></tr>`;});
+  html+=`</table><p class="mut">เรียงตามเหรียญทอง ถ้าเท่ากันดูเหรียญเงิน แล้วดูเหรียญทองแดง</p>
+  <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="cntSP" style="width:auto" ${S.countSP?'checked':''} ${readOnly?'disabled':''}> นับรายการครู-ผู้ปกครองรวมในตารางเหรียญ</label></div>
+  <div class="card"><h2>ถ้วยรวมกรีฑา</h2><p class="mut">ที่ 1 = 5 คะแนน · ที่ 2 = 3 คะแนน · ที่ 3 = 2 คะแนน</p><table><tr><th>อันดับ</th><th class="l">โรงเรียน</th><th>ที่ 1</th><th>ที่ 2</th><th>ที่ 3</th><th>คะแนน</th></tr>`;
+  a.forEach(r=>{html+=`<tr class="${r.pt?'r'+r.rk:''}"><td><span class="rank">${r.rk}</span></td><td class="l">${esc(FULL[r.s])}</td><td>${r.a}</td><td>${r.b}</td><td>${r.c}</td><td><b>${r.pt}</b></td></tr>`;});
+  return html+`</table></div>`+catSummary();
+}
+function podHtml(code){const p=podium(code),nm=['g','s','b'],ic=['🥇','🥈','🥉'];
+  return`<div class="pod">${p.map((x,i)=>x?`<span class="${nm[i]}">${ic[i]} ${esc(x)}</span>`:'').join('')||'<span class="mut">ยังไม่มีผล</span>'}</div>`;}
+function vRes(){
+  let html=banner()+`<div class="chips daychips"><button class="chip ${UI.day==='all'?'on':''}" data-dayf="all">ทุกวัน</button>${DAYS.map(d=>`<button class="chip ${UI.day===d[0]?'on':''}" data-dayf="${d[0]}">${d[1]} <span class="n">${dayCount(d[0])}</span></button>`).join('')}</div>
+  <div class="chips"><button class="chip ${UI.cat==='all'?'on':''}" data-cat="all">ทุกกีฬา</button>${CATS.map(c=>`<button class="chip ${UI.cat===c?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+  let shown=0;
+  EV.filter(e=>UI.cat==='all'||e.cat===UI.cat).forEach(e=>{
+    const md=D.matches[e.code];
+    const inDay=no=>UI.day==='all'||dayOf(e.code,no)===UI.day;
+    if(md?!md.m.some(m=>inDay(m[0])):!inDay(null))return;shown++;
+    const fmt=md?({KO:'แพ้คัดออก',RR:'พบกันหมด',ONE:'นัดเดียว'})[md.kind]:'บันทึกอันดับ';
+    html+=`<div class="card ev"><div class="evh"><div><h3>${esc(e.name)}</h3><span class="tag">${fmt}</span></div>${podHtml(e.code)}</div>`;
+    if(md){
+      md.m.forEach(m=>{const [no,dt,tm,g,ra,rb]=m;if(!inDay(no))return;const r=res(e.code,no);const s=(S.scores[e.code]||{})[no]||{};
+        const cls=g==='ชิงชนะเลิศ'?'fin':g==='ชิงที่ 3'?'thr':'';
+        const ta=r.a?esc(r.a):'('+label(e.code,ra)+')',tb=r.b?esc(r.b):'('+label(e.code,rb)+')';
+        const dis=(!r.a||!r.b||readOnly)?'disabled':'';
+        html+=`<div class="m"><div class="mi"><span>คู่ที่ ${no} · <span class="${cls}">${esc(g)}</span></span>${daySel(e.code,no)}</div>
+        <div class="row"><div class="tm ${r.a?'':'ph'} ${r.w&&r.w===r.a?'win':''}">${ta}</div>
+        <input class="sc" inputmode="numeric" data-code="${e.code}" data-no="${no}" data-k="a" value="${esc(s.a??'')}" ${dis} aria-label="คะแนนทีม ก">
+        <div style="text-align:center">–</div>
+        <input class="sc" inputmode="numeric" data-code="${e.code}" data-no="${no}" data-k="b" value="${esc(s.b??'')}" ${dis} aria-label="คะแนนทีม ข">
+        <div class="tm r ${r.b?'':'ph'} ${r.w&&r.w===r.b?'win':''}">${tb}</div></div>`;
+        if(r.played&&r.sa===r.sb){html+=`<div class="tie">เสมอ ${md.kind==='RR'?'(ถ้ามีจุดโทษ เลือกผู้ชนะ / ไม่เลือก = เสมอได้ 1 คะแนน)':'– เลือกผู้ชนะ (จุดโทษ/ต่อเวลา)'}
+          <select data-code="${e.code}" data-no="${no}" data-k="w" ${readOnly?'disabled':''}><option value="">— เลือก —</option><option ${r.tw===r.a?'selected':''}>${esc(r.a)}</option><option ${r.tw===r.b?'selected':''}>${esc(r.b)}</option></select></div>`;}
+        html+=`</div>`;});
+      if(md.kind==='RR'){const t=rrTable(e.code);
+        html+=`<div class="st"><table><tr><th class="l">โรงเรียน</th><th>แข่ง</th><th>ชนะ</th><th>เสมอ</th><th>แพ้</th><th>ได้</th><th>เสีย</th><th>ต่าง</th><th>คะแนน</th></tr>`+
+        t.rows.map(x=>`<tr><td class="l">${esc(x.t)}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.f}</td><td>${x.a}</td><td>${x.df}</td><td><b>${x.pts}</b></td></tr>`).join('')+`</table><p class="mut">ชนะ 3 เสมอ 1 แพ้ 0 · คะแนนเท่ากันดูผลต่าง</p></div>`;}
+    }else{
+      html+=`<div class="mi" style="padding:10px 14px 0">วันแข่ง ${daySel(e.code,null)}</div>`;
+      const m=S.manual[e.code]||[];const lab=['🥇 ชนะเลิศ','🥈 รองฯ อันดับ 1','🥉 รองฯ อันดับ 2'];
+      html+=`<div class="manual">${[0,1,2].map(i=>{const v=m[i]||'';const nm=athlete(v,e.code);
+        return`<div><label>${lab[i]}</label><select data-man="${e.code}" data-i="${i}" ${readOnly?'disabled':''}><option value="">— เลือกโรงเรียน —</option>${e.sch.map(s=>`<option ${v===s?'selected':''}>${esc(s)}</option>`).join('')}</select>${nm?`<div class="mut">${esc(nm)}</div>`:''}</div>`;}).join('')}</div>`;
+      const dup=m.filter(Boolean);if(new Set(dup).size!==dup.length)html+=`<div class="tie" style="padding:0 14px 12px">เลือกโรงเรียนซ้ำ กรุณาตรวจสอบ</div>`;
+    }
+    html+=`</div>`;});
+  if(!shown)html+=`<div class="card mut">ไม่มีรายการในวันนี้</div>`;
+  return html;
+}
+function dayCount(d){let n=0;EV.forEach(e=>{const md=D.matches[e.code];if(md)md.m.forEach(m=>{if(dayOf(e.code,m[0])===d)n++;});else if(dayOf(e.code,null)===d)n++;});return n;}
+function dayProg(d){let t=0,p=0;EV.forEach(e=>{const md=D.matches[e.code];if(md)md.m.forEach(m=>{if(dayOf(e.code,m[0])!==d)return;t++;if(res(e.code,m[0]).played||res(e.code,m[0]).w)p++;});else if(dayOf(e.code,null)===d){t++;if(podium(e.code)[0])p++;}});return[p,t];}
+function regTotal(){let n=0;Object.values(S.reg).forEach(o=>Object.values(o).forEach(a=>a.forEach(x=>{if(x&&x.n&&x.n.trim())n++;})));return n;}
+function vReg(){
+  const s=UI.school;
+  let html=banner()+`<div class="chips">${SCH.map(x=>`<button class="chip ${s===x?'on':''}" data-school="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <div class="card"><h2>${esc(FULL[s])}</h2><div class="mut">กรอกชื่อ-สกุลและชั้น ระบบบันทึกให้เองเมื่อหยุดพิมพ์ · นักกีฬาทั้งหมด ${schoolTotal(s)} คน</div></div>`;
+  let cat=null;
+  EV.filter(e=>e.sch.includes(s)).forEach(e=>{
+    if(e.cat!==cat){cat=e.cat;html+=`<h2 style="margin-top:16px">ประเภท${esc(cat)}</h2>`;}
+    const arr=(S.reg[s]||{})[e.code]||[];const c=arr.filter(x=>x&&x.n&&x.n.trim()).length;
+    const lane=e.lane?` · ลู่ ${e.lane.indexOf(s)+1}`:'';
+    html+=`<details class="card ev" data-ev="${e.code}" ${UI.open===e.code?'open':''}><summary class="evh"><div><h3>${esc(e.name)}</h3><span class="mut">ส่งได้ไม่เกิน ${e.max} คน${lane}</span></div><span class="cnt ${c===0?'zero':c>e.max?'over':''}">${c}/${e.max}</span></summary>
+    <div style="padding:8px 10px"><table class="reg"><tr><th style="width:30px">ที่</th><th class="l">ชื่อ-สกุล</th><th style="width:90px">ชั้น</th></tr>`;
+    for(let i=0;i<e.max;i++){const r=arr[i]||{};
+      html+=`<tr><td>${i+1}</td><td><input data-rs="${esc(s)}" data-rc="${e.code}" data-ri="${i}" data-rf="n" value="${esc(r.n||'')}" placeholder="ชื่อ-สกุล" ${readOnly?'disabled':''}></td><td><input data-rs="${esc(s)}" data-rc="${e.code}" data-ri="${i}" data-rf="c" value="${esc(r.c||'')}" placeholder="ป.5" ${readOnly?'disabled':''}></td></tr>`;}
+    html+=`</table></div></details>`;});
+  return html;
+}
+function schoolTotal(s){let n=0;Object.values(S.reg[s]||{}).forEach(a=>a.forEach(x=>{if(x&&x.n&&x.n.trim())n++;}));return n;}
+function annText(){
+  let t='ประกาศผลการแข่งขันกีฬา-กรีฑานักเรียน เครือข่ายกลุ่มโรงเรียนคุ้งตะเภาถ้ำฉลอง ปีการศึกษา 2569\n';
+  let cat=null;const L=['ชนะเลิศ','รองชนะเลิศอันดับ 1','รองชนะเลิศอันดับ 2'];
+  EV.forEach(e=>{const p=podium(e.code);if(!p[0])return;if(e.cat!==cat){cat=e.cat;t+=`\nประเภท${cat}\n`;}
+    t+=`• ${e.name}\n`;p.forEach((x,i)=>{if(x){const n=athlete(x,e.code);t+=`   ${L[i]}: ${FULL[x]}${n?' ('+n+')':''}\n`;}});});
+  t+='\nสรุปเหรียญรางวัลรวม\n';tally().forEach(r=>t+=`อันดับ ${r.rk} ${FULL[r.s]} ทอง ${r.g} เงิน ${r.v} ทองแดง ${r.b}\n`);
+  t+='\nสรุปผลแยกตามประเภทกีฬา\n';
+  CATS.forEach(c=>{t+=`\n[${c}]\n`;EV.filter(e=>e.cat===c).forEach(e=>{const p=podium(e.code);t+=`- ${e.name.replace(/^รายการที่ \d+ /,'')} (รุ่น${lvl(e)}${sexOf(e)?' '+sexOf(e):''}): ที่1 ${p[0]||'–'} | ที่2 ${p[1]||'–'} | ที่3 ${p[2]||'–'}\n`;});});
+  const a=athTrophy();if(a[0].pt)t+=`\nถ้วยรวมกรีฑา: ${FULL[a[0].s]} (${a[0].pt} คะแนน)\n`;
+  return t;
+}
+function vAnn(){
+  let html=banner()+`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">ประกาศผลรางวัล</h2><button class="btn" id="copyAnn">คัดลอกข้อความประกาศ</button></div><div id="copyOut"></div></div><div class="card ann">`;
+  let cat=null,any=false;const L=['🥇 ชนะเลิศ','🥈 รองฯ อันดับ 1','🥉 รองฯ อันดับ 2'];
+  EV.forEach(e=>{const p=podium(e.code);if(!p[0])return;any=true;
+    if(e.cat!==cat){cat=e.cat;html+=`<h3>ประเภท${esc(cat)}</h3>`;}
+    html+=`<div class="it"><b>${esc(e.name)}</b><div class="p">${p.map((x,i)=>x?`<span class="k">${L[i]}</span><span>${esc(FULL[x])}${athlete(x,e.code)?' <span class="mut">('+esc(athlete(x,e.code))+')</span>':''}</span>`:'').join('')}</div></div>`;});
+  if(!any)html+=`<p class="mut">ยังไม่มีผลการแข่งขัน เมื่อบันทึกผลแล้วรายการจะขึ้นที่นี่</p>`;
+  const a=athTrophy();
+  html+=`</div><div class="card"><h2>สรุปเหรียญรางวัลรวม</h2><table><tr><th>อันดับ</th><th class="l">โรงเรียน</th><th class="g">ทอง</th><th class="s">เงิน</th><th class="b">ทองแดง</th></tr>${tally().map(r=>`<tr class="${r.g+r.v+r.b?'r'+r.rk:''}"><td><span class="rank">${r.rk}</span></td><td class="l">${esc(FULL[r.s])}</td><td class="g">${r.g}</td><td class="s">${r.v}</td><td class="b">${r.b}</td></tr>`).join('')}</table>
+  ${a[0].pt?`<p class="trophy">🏆 ถ้วยรวมกรีฑา: ${esc(FULL[a[0].s])} (${a[0].pt} คะแนน)</p>`:''}</div>`+catSummary();
+  return html;
+}
+function render(){nav();const m=document.getElementById('main');
+  m.innerHTML=({sum:vSum,res:vRes,reg:vReg,ann:vAnn})[UI.tab]();}
+
+/* ---------- saving ---------- */
+let art=null,mode='pending',readOnly=false,dirty=false,timer=null,saving=false;
+function keepUI(){UI.y=window.scrollY;try{sessionStorage.setItem('ktc-ui',JSON.stringify(UI));}catch(e){}}
+function bar(msg,show){document.getElementById('saveMsg').textContent=msg;document.getElementById('save').classList.toggle('show',show);}
+function markDirty(){if(readOnly)return;dirty=true;bar('มีการแก้ไขที่ยังไม่บันทึก',true);clearTimeout(timer);timer=setTimeout(trySave,1800);}
+function trySave(){const a=document.activeElement;if(a&&(a.tagName==='INPUT')&&document.getElementById('main').contains(a)){clearTimeout(timer);timer=setTimeout(trySave,1500);return;}doSave();}
+const HEAD='<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>คุ้งตะเภาถ้ำฉลองเกมส์ 2569 – ระบบลงทะเบียนและสรุปผล</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">\n';
+const TOP='<header>\n  <h1>คุ้งตะเภาถ้ำฉลองเกมส์ 2569</h1>\n  <div class="sub">กีฬา-กรีฑานักเรียน 29-30 ธ.ค. 2569 · สนามกีฬาโรงเรียนบ้านบ่อพระ</div>\n  <nav id="nav"></nav>\n</header>\n';
+function buildDoc(){
+  const css=document.getElementById('css').textContent,app=document.getElementById('app').textContent;
+  const st=JSON.stringify(Object.assign({},S,{updated:new Date().toISOString()})).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n<html lang="th">\n<head>\n'+HEAD+'<style id="css">'+css+'</style>\n</head>\n<body>\n'+TOP+'<main id="main"></main>\n<div class="save" id="save"><span id="saveMsg"></span><button class="btn gold" id="saveBtn">บันทึกเลย</button></div>\n<script type="application/json" id="state">'+st+'<\/script>\n<script id="app">'+app+'<\/script>\n</body>\n</html>';
+}
+async function doSave(){
+  if(!dirty||saving)return;clearTimeout(timer);
+  if(mode!=='shared'){try{localStorage.setItem('ktc-state',JSON.stringify(S));}catch(e){}dirty=false;bar('บันทึกในเครื่องนี้แล้ว',true);setTimeout(()=>bar('',false),1500);return;}
+  saving=true;bar('กำลังบันทึก…',true);keepUI();
+  try{await art.publish(buildDoc());dirty=false;bar('บันทึกแล้ว',true);setTimeout(()=>bar('',false),1500);}
+  catch(e){const c=String(e&&(e.code||e.message)||e);
+    if(/not_granted|not_writer/.test(c)){readOnly=true;dirty=false;bar('คุณไม่มีสิทธิ์แก้ไขหน้านี้',true);render();}
+    else if(/conflict/.test(c)){bar('มีคนบันทึกพร้อมกัน กำลังโหลดข้อมูลล่าสุด กรุณาใส่ค่าล่าสุดอีกครั้ง',true);}
+    else bar('บันทึกไม่สำเร็จ ลองกด “บันทึกเลย” อีกครั้ง',true);}
+  saving=false;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab],[data-cat],[data-school],[data-dayf],[data-goday],[data-lv],#saveBtn,#copyAnn');if(!t)return;
+  if(t.dataset.lv){UI.lv=t.dataset.lv;const y=window.scrollY;render();window.scrollTo(0,y);keepUI();return;}
+  if(t.dataset.dayf){UI.day=t.dataset.dayf;render();keepUI();return;}
+  if(t.dataset.goday){UI.day=t.dataset.goday;UI.cat='all';UI.tab='res';try{history.replaceState(null,'','#res');}catch(_){}render();window.scrollTo(0,0);keepUI();return;}
+  if(t.dataset.tab){UI.tab=t.dataset.tab;try{history.replaceState(null,'','#'+UI.tab);}catch(_){}render();window.scrollTo(0,0);keepUI();}
+  else if(t.dataset.cat){UI.cat=t.dataset.cat;render();keepUI();}
+  else if(t.dataset.school){UI.school=t.dataset.school;UI.open=null;render();keepUI();}
+  else if(t.id==='saveBtn'){doSave();}
+  else if(t.id==='copyAnn'){const txt=annText();const out=document.getElementById('copyOut');
+    navigator.clipboard.writeText(txt).then(()=>{out.innerHTML='<p class="mut" style="color:#2e7d32">คัดลอกแล้ว นำไปวางในเอกสารหรือไลน์ได้เลย</p>';}).catch(()=>{out.innerHTML='<p class="mut">คัดลอกอัตโนมัติไม่ได้ เลือกข้อความด้านล่างแล้วคัดลอก</p><textarea readonly></textarea>';out.querySelector('textarea').value=txt;});}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.ev){if(d.open)UI.open=d.dataset.ev;keepUI();}},true);
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.rs){const s=t.dataset.rs,c=t.dataset.rc,i=+t.dataset.ri;S.reg[s]=S.reg[s]||{};const a=S.reg[s][c]=S.reg[s][c]||[];a[i]=a[i]||{};a[i][t.dataset.rf]=t.value;
+    const det=t.closest('details');if(det){const e2=EVM[c];const n=a.filter(x=>x&&x.n&&x.n.trim()).length;const b=det.querySelector('.cnt');b.textContent=n+'/'+e2.max;b.className='cnt '+(n===0?'zero':n>e2.max?'over':'');}
+    markDirty();}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.day){S.day[t.dataset.day]=t.value;markDirty();const y=window.scrollY;render();window.scrollTo(0,y);return;}
+  if(t.id==='cntSP'){S.countSP=t.checked;markDirty();render();return;}
+  if(t.dataset.code){const c=t.dataset.code,no=t.dataset.no;S.scores[c]=S.scores[c]||{};const o=S.scores[c][no]=S.scores[c][no]||{};
+    o[t.dataset.k]=t.dataset.k==='w'?t.value:t.value.trim();if(t.dataset.k!=='w'&&num(o.a)!==num(o.b))delete o.w;
+    clearDownstream();markDirty();const y=window.scrollY;render();window.scrollTo(0,y);return;}
+  if(t.dataset.man){const c=t.dataset.man;S.manual[c]=S.manual[c]||[];S.manual[c][+t.dataset.i]=t.value;markDirty();const y=window.scrollY;render();window.scrollTo(0,y);return;}
+  if(t.dataset.rs){if(dirty)trySave();}
+});
+function clearDownstream(){/* stale tie-winner choices are ignored automatically by res() */}
+
+/* ---------- start ---------- */
+render();
+if(UI.y)setTimeout(()=>window.scrollTo(0,UI.y),50);
+const use=(window.claude&&window.claude.use)?window.claude.use('artifact'):Promise.resolve(null);
+Promise.resolve(use).then(a=>{
+  if(a){art=a;mode='shared';}
+  else{mode='local';try{const l=JSON.parse(localStorage.getItem('ktc-state')||'null');if(l){S=Object.assign(S,l);}}catch(e){}}
+  render();
+}).catch(()=>{mode='local';render();});
+})();
+</script>
+</body>
+</html>
